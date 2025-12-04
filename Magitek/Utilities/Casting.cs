@@ -230,7 +230,7 @@ namespace Magitek.Utilities
                     return;
 
             // Compare Times
-            Logger.WriteCast($@"Time Casting: {CastingTime.ElapsedMilliseconds} - Expected: {SpellCastTime.TotalMilliseconds}");
+            Logger.WriteCast($@"施法时间: {CastingTime.ElapsedMilliseconds} - 预期: {SpellCastTime.TotalMilliseconds}");
             var buffer = SpellCastTime.TotalMilliseconds - CastingTime.ElapsedMilliseconds;
 
             // Stop Timer
@@ -261,7 +261,7 @@ namespace Magitek.Utilities
             if (!LastSpellTimeFinishAge.IsRunning) LastSpellTimeFinishAge.Start();
             else LastSpellTimeFinishAge.Restart();
             LastSpellTarget = SpellTarget;
-            Logger.WriteCast($@"Successfully Casted {LastSpell}");
+            Logger.WriteCast($@"成功释放 {XivDataHelper.GetActionNameCns(LastSpell.Id) ?? LastSpell.Name}");
 
             SpellCastHistory.Insert(0, new SpellCastHistoryItem
             {

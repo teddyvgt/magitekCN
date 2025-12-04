@@ -58,7 +58,7 @@ namespace Magitek.Extensions
             if (!ActionManager.DoPvPCombo(pvpComboId, target))
                 return false;
 
-            Logger.WriteCastExecuted($@"Cast PVP Combo: [{pvpComboId}] {spell}");
+            Logger.WriteCastExecuted($@"释放 PVP 连击: [{pvpComboId}] {XivDataHelper.GetActionNameCns(spell.Id) ?? spell.Name}");
 
             if (spell.AdjustedCastTime != TimeSpan.Zero)
             {
@@ -298,7 +298,7 @@ namespace Magitek.Extensions
                     return false;
             }
 
-            Logger.WriteCastExecuted($@"Cast: {spell}");
+            Logger.WriteCastExecuted($@"释放技能: {XivDataHelper.GetActionNameCns(spell.Id) ?? spell.Name}");
 
             if (spell.AdjustedCastTime != TimeSpan.Zero)
             {
@@ -347,7 +347,7 @@ namespace Magitek.Extensions
             if (!ActionManager.DoAction(spell, target))
                 return false;
 
-            Logger.WriteCastExecuted($@"Cast: {spell}");
+            Logger.WriteCastExecuted($@"释放技能: {XivDataHelper.GetActionNameCns(spell.Id) ?? spell.Name}");
 
             if (spell.AdjustedCastTime != TimeSpan.Zero)
             {

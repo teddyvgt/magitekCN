@@ -1,4 +1,5 @@
 ﻿using Magitek.Enumerations;
+using Newtonsoft.Json;
 using PropertyChanged;
 using System;
 using System.Globalization;
@@ -8,12 +9,19 @@ namespace Magitek.Models.WebResources
     [AddINotifyPropertyChangedInterface]
     public class XivDbItem
     {
+        [JsonProperty("id")]
         public uint Id { get; set; }
+        [JsonProperty("name")]
         public string Name { get; set; }
+        [JsonProperty("name_ja")]
         public string NameJa { get; set; }
+        [JsonProperty("name_fr")]
         public string NameFr { get; set; }
+        [JsonProperty("name_de")]
         public string NameDe { get; set; }
+        [JsonProperty("name_cns")]
         public string NameCns { get; set; }
+        [JsonProperty("icon")]
         public double Icon { get; set; }
 
         public bool HighPriority { get; set; }

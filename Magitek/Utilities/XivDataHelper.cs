@@ -69,12 +69,30 @@ namespace Magitek.Utilities
                 .Where(enemy => enemy.Name != null)
                 .ToList()
                 .ForEach(enemy => BossNames.Add(enemy.Name));
+
+            ActionDictionary = new Dictionary<uint, XivDbItem>();
+            foreach (var item in XivDbActions)
+            {
+                if (!ActionDictionary.ContainsKey(item.Id))
+                    ActionDictionary.Add(item.Id, item);
+            }
         }
 
 
         public static readonly List<XivDbItem> XivDbStatuses;
         public static readonly List<XivDbItem> XivDbActions;
+        public static Dictionary<uint, XivDbItem> ActionDictionary;
         public static Dictionary<uint, string> BossDictionary;
         public static HashSet<string> BossNames;
+
+        public static string GetActionNameCns(uint id)
+        {
+            if (ActionDictionary.TryGetValue(id, out var item))
+            {
+                if (!string.IsNullOrEmpty(item.NameCns))
+                    return item.NameCns;
+            }
+            return null;
+        }
     }
 }
