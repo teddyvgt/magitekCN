@@ -63,7 +63,7 @@ namespace Magitek.Logic.Reaper
             if (Core.Me.HasAura(Auras.ArcaneCircle))
                 return false;
 
-            if (Utilities.Routines.Reaper.CheckTTDIsEnemyDyingSoon())
+            if (Utilities.Routines.Reaper.CheckTTDIsEnemyDyingSoon(ReaperSettings.Instance.ArcaneCircleTimeToKill))
                 return false;
 
             if (Globals.InParty)

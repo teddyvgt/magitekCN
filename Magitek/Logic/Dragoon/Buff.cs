@@ -24,6 +24,9 @@ namespace Magitek.Logic.Dragoon
             if (Core.Me.HasAura(Auras.LanceCharge))
                 return false;
 
+            if (Utilities.Routines.Dragoon.CheckTTDIsEnemyDyingSoon(DragoonSettings.Instance.LanceChargeTimeToKill))
+                return false;
+
             //Exec LanceCharge after Disembowel or RaidenThrust if only 1 ennemy
             if (Combat.Enemies.Count(x => x.Distance(Core.Me) <= 10 + x.CombatReach) == 1)
             {
@@ -43,6 +46,9 @@ namespace Magitek.Logic.Dragoon
                 return false;
 
             if (!Core.Me.HasAura(Auras.LanceCharge))
+                return false;
+
+            if (Utilities.Routines.Dragoon.CheckTTDIsEnemyDyingSoon(DragoonSettings.Instance.BattleLitanyTimeToKill))
                 return false;
 
             return await Spells.BattleLitany.Cast(Core.Me);

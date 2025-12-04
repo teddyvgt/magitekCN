@@ -24,6 +24,9 @@ namespace Magitek.Logic.Bard
             if (!Spells.RagingStrikes.IsReady())
                 return false;
 
+            if (BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.RagingStrikesTimeToKill))
+                return false;
+
             if (BardSettings.Instance.DelayRageingStrikesUntilBarrageIsReady)
                 if (!Spells.Barrage.IsReady())
                     return false;
@@ -58,6 +61,9 @@ namespace Magitek.Logic.Bard
         public static async Task<bool> BattleVoice()
         {
             if (!BardSettings.Instance.UseBattleVoice)
+                return false;
+
+            if (BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.BattleVoiceTimeToKill))
                 return false;
 
             if (Spells.RagingStrikes.IsKnown() && Spells.RagingStrikes.Cooldown.TotalMilliseconds > 118000)
@@ -107,6 +113,9 @@ namespace Magitek.Logic.Bard
         public static async Task<bool> RadiantFinale()
         {
             if (!BardSettings.Instance.UseRadiantFinale)
+                return false;
+
+            if (BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.RadiantFinaleTimeToKill))
                 return false;
 
             //Basic Strategy for Raid (Mono Target)

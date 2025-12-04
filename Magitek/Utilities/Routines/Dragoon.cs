@@ -3,7 +3,8 @@ using ff14bot.Enums;
 using ff14bot.Managers;
 using ff14bot.Objects;
 using System.Collections.Generic;
-
+using Magitek.Utilities;
+using Magitek.Extensions;
 
 namespace Magitek.Utilities.Routines
 {
@@ -52,5 +53,12 @@ namespace Magitek.Utilities.Routines
             Spells.DragonfireDive,
             Spells.Stardiver
         };
+
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (Core.Me.CurrentTarget.IsBoss()) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
+        }
     }
 }

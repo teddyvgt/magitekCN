@@ -91,6 +91,9 @@ namespace Magitek.Logic.Viper
             if (!ViperSettings.Instance.UseSerpentIre || ViperSettings.Instance.BurstLogicHoldBurst)
                 return false;
 
+            if (Utilities.Routines.Viper.CheckTTDIsEnemyDyingSoon(ViperSettings.Instance.SerpentIreTimeToKill))
+                return false;
+
             if (!Core.Me.HasAura(Auras.Swiftscaled, true))
                 return false;
 

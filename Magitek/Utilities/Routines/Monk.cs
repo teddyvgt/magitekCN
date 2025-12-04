@@ -2,6 +2,7 @@
 using ff14bot.Enums;
 using Magitek.Extensions;
 using System.Linq;
+using Magitek.Utilities;
 
 namespace Magitek.Utilities.Routines
 {
@@ -20,6 +21,13 @@ namespace Magitek.Utilities.Routines
 
             EnemiesInCone = Core.Me.EnemiesInCone(40);
             AoeEnemies5Yards = Combat.Enemies.Count(x => x.WithinSpellRange(5) && x.IsTargetable && x.IsValid && !x.HasAnyAura(Auras.Invincibility) && x.NotInvulnerable());
+        }
+
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (Core.Me.CurrentTarget.IsBoss()) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
         }
     }
 }

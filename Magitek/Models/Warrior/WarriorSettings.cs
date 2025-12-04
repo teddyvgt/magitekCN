@@ -36,6 +36,14 @@ namespace Magitek.Models.Warrior
         [Setting]
         [DefaultValue(true)]
         public bool UseInnerRelease { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool StormsPathBeastGaugeSafe { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UpheavalNeedsSurgingTempest { get; set; }
         #endregion
 
         #region Heal
@@ -211,6 +219,10 @@ namespace Magitek.Models.Warrior
         [Setting]
         [DefaultValue(0)]
         public int SaveOnslaughtCharges { get; set; }
+
+        [Setting]
+        [DefaultValue(3)]
+        public int OnslaughtMaxCharges { get; set; }
 
         [Setting]
         [DefaultValue(true)]

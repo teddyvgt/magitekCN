@@ -106,6 +106,10 @@ namespace Magitek.Models.Monk
         public bool UseBrotherhood { get; set; }
 
         [Setting]
+        [DefaultValue(15)]
+        public int BrotherhoodTimeToKill { get; set; }
+
+        [Setting]
         [DefaultValue(true)]
         public bool UsePerfectBalance { get; set; }
 
@@ -122,12 +126,20 @@ namespace Magitek.Models.Monk
         public bool UseRiddleOfFire { get; set; }
 
         [Setting]
+        [DefaultValue(10)]
+        public int RiddleOfFireTimeToKill { get; set; }
+
+        [Setting]
         [DefaultValue(true)]
         public bool UseRiddleOfEarth { get; set; }
 
         [Setting]
         [DefaultValue(true)]
         public bool UseRiddleOfWind { get; set; }
+
+        [Setting]
+        [DefaultValue(5)]
+        public int RiddleOfWindTimeToKill { get; set; }
 
         [Setting]
         [DefaultValue(true)]

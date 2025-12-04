@@ -73,12 +73,20 @@ namespace Magitek.Models.Samurai
         public bool UseMeikyoShisui { get; set; }
 
         [Setting]
+        [DefaultValue(5)]
+        public int MeikyoShisuiTimeToKill { get; set; }
+
+        [Setting]
         [DefaultValue(true)]
         public bool UseMeikyoShisuiOnlyWithZeroSen { get; set; }
 
         [Setting]
         [DefaultValue(true)]
         public bool UseIkishoten { get; set; }
+
+        [Setting]
+        [DefaultValue(5)]
+        public int IkishotenTimeToKill { get; set; }
         #endregion
 
         #region singletarget
@@ -147,6 +155,10 @@ namespace Magitek.Models.Samurai
         [Setting]
         [DefaultValue(true)]
         public bool UseHiganbana { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int HiganbanaTimeToKill { get; set; }
 
         [Setting]
         [DefaultValue(false)]

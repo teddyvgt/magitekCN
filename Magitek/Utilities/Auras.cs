@@ -372,6 +372,7 @@ namespace Magitek.Utilities
 
             //GNB
             ReadyToReign = 3840,
+            ReadyToBreak = 3886,
 
             //VPR
             FlankstungVenom = 3645,

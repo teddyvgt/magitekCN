@@ -4,6 +4,7 @@ using Magitek.Enumerations;
 using Magitek.Extensions;
 using Magitek.Models.Reaper;
 using System.Linq;
+using Magitek.Utilities;
 
 namespace Magitek.Utilities.Routines
 {
@@ -17,6 +18,13 @@ namespace Magitek.Utilities.Routines
         public static bool CheckTTDIsEnemyDyingSoon()
         {
             return Common.CheckTTDIsEnemyDyingSoon(ReaperSettings.Instance);
+        }
+
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (Core.Me.CurrentTarget.IsBoss()) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
         }
 
         // Reaper uses an 8x8 square in front for its "cone". So it can hit something 90* to the side 8y away.

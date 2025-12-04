@@ -65,10 +65,7 @@ namespace Magitek.Logic.Warrior
             if (Casting.LastSpell == Spells.InnerRelease)
                 return false;
 
-            if (Core.Me.HasAura(Auras.InnerRelease))
-                return false;
-
-            if (ActionResourceManager.Warrior.BeastGauge >= WarriorSettings.Instance.UseInfuriateAtBeastGauge)
+            if (ActionResourceManager.Warrior.BeastGauge > WarriorSettings.Instance.UseInfuriateAtBeastGauge)
                 return false;
 
             return await Spells.Infuriate.Cast(Core.Me);

@@ -189,6 +189,10 @@ namespace Magitek.Models.Reaper
         public bool UseArcaneCircle { get; set; }
 
         [Setting]
+        [DefaultValue(10)]
+        public int ArcaneCircleTimeToKill { get; set; }
+
+        [Setting]
         [DefaultValue(4)]
         public int ArcaneCircleCount { get; set; }
 

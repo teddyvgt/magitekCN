@@ -123,6 +123,9 @@ namespace Magitek.Logic.Monk
             if (!MonkSettings.Instance.UseRiddleOfFire || MonkSettings.Instance.BurstLogicHoldBurst)
                 return false;
 
+            if (Utilities.Routines.Monk.CheckTTDIsEnemyDyingSoon(MonkSettings.Instance.RiddleOfFireTimeToKill))
+                return false;
+
             if (Spells.PerfectBalance.IsKnownAndReady() && !Core.Me.HasAura(Auras.PerfectBalance, true))
                 return false;
 
@@ -135,6 +138,9 @@ namespace Magitek.Logic.Monk
                 return false;
 
             if (!MonkSettings.Instance.UseRiddleOfWind)
+                return false;
+
+            if (Utilities.Routines.Monk.CheckTTDIsEnemyDyingSoon(MonkSettings.Instance.RiddleOfWindTimeToKill))
                 return false;
 
             if (!MonkSettings.Instance.BurstLogicHoldBurst && Spells.RiddleofFire.IsKnownAndReady())
@@ -152,6 +158,9 @@ namespace Magitek.Logic.Monk
                 return false;
 
             if (!MonkSettings.Instance.UseBrotherhood || MonkSettings.Instance.BurstLogicHoldBurst)
+                return false;
+
+            if (Utilities.Routines.Monk.CheckTTDIsEnemyDyingSoon(MonkSettings.Instance.BrotherhoodTimeToKill))
                 return false;
 
             //if (Spells.PerfectBalance.IsKnownAndReady() && !Core.Me.HasAura(Auras.PerfectBalance, true))

@@ -3,6 +3,7 @@ using ff14bot.Enums;
 using ff14bot.Managers;
 using ff14bot.Objects;
 using Magitek.Extensions;
+using Magitek.Utilities;
 using System.Collections.Generic;
 
 
@@ -120,6 +121,13 @@ namespace Magitek.Utilities.Routines
 
             Logger.WriteInfo($@"Damage Increase: {dmgIncrease}");
             return dmgIncrease >= (1 + (double)neededDmgIncrease / 100);
+        }
+
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (GameObjectExtensions.IsBoss(Core.Me.CurrentTarget)) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
         }
     }
 }

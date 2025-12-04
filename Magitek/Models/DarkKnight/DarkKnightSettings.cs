@@ -47,6 +47,10 @@ namespace Magitek.Models.DarkKnight
 
         [Setting]
         [DefaultValue(true)]
+        public bool BloodspillerResourceCheck { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
         public bool UseDisesteem { get; set; }
         #endregion
 
@@ -135,6 +139,10 @@ namespace Magitek.Models.DarkKnight
         [Setting]
         [DefaultValue(true)]
         public bool ShadowedVigil { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool BloodWeaponBloodGaugeSafe { get; set; }
         #endregion
 
         //oGCDs
@@ -154,6 +162,10 @@ namespace Magitek.Models.DarkKnight
         [Setting]
         [DefaultValue(true)]
         public bool UseShadowbringer { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool ShadowbringerDarksideCheck { get; set; }
 
         [Setting]
         [DefaultValue(true)]

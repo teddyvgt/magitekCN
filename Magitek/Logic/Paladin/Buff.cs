@@ -38,6 +38,15 @@ namespace Magitek.Logic.Paladin
             if (!PaladinSettings.Instance.UseFightOrFlight || PaladinSettings.Instance.BurstLogicHoldBurst)
                 return false;
 
+            if (Combat.Enemies.Any(x => x.ValidAttackUnit() && x.CurrentHealth > 0 && (x.IsBoss() || x.CurrentHealthPercent > PaladinSettings.Instance.FightOrFlightTimeToKill)))
+            {
+                // Proceed
+            }
+            else
+            {
+                return false;
+            }
+
             if (Spells.Requiescat.IsKnown() && !Spells.Requiescat.IsReady(1000))
                 return false;
 

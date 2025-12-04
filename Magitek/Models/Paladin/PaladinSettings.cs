@@ -31,6 +31,10 @@ namespace Magitek.Models.Paladin
         [Setting]
         [DefaultValue(true)]
         public bool UseFightOrFlight { get; set; }
+
+        [Setting]
+        [DefaultValue(5)]
+        public int FightOrFlightTimeToKill { get; set; }
         #endregion
 
         #region Utility
@@ -223,6 +227,10 @@ namespace Magitek.Models.Paladin
         [Setting]
         [DefaultValue(true)]
         public bool UseRequiescat { get; set; }
+
+        [Setting]
+        [DefaultValue(5)]
+        public int RequiescatTimeToKill { get; set; }
 
         [Setting]
         [DefaultValue(true)]

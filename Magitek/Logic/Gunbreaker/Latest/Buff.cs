@@ -58,6 +58,15 @@ namespace Magitek.Logic.Gunbreaker.Latest
             if (Casting.LastSpell == Spells.LightningShot)
                 return false;
 
+            if (Combat.Enemies.Any(x => x.ValidAttackUnit() && x.CurrentHealth > 0 && (x.IsBoss() || x.CurrentHealthPercent > GunbreakerSettings.Instance.NoMercyTimeToKill)))
+            {
+                // Proceed
+            }
+            else
+            {
+                 return false;
+            }
+
             if (GunbreakerSettings.Instance.GunbreakerStrategy == GunbreakerStrategy.OptimizedBurst)
             {
                 // Optimized No Mercy timing following The Balance guide
@@ -229,7 +238,7 @@ namespace Magitek.Logic.Gunbreaker.Latest
             if (Core.Me.ClassLevel < Spells.FatedCircle.LevelAcquired)
                 return false;
 
-            if (!await Spells.FatedCircle.Cast(Core.Me.CurrentTarget))
+            if (!await Spells.FatedCircle.Cast(Core.Me))
                 return false;
 
             return await Coroutine.Wait(1000, Spells.FatedBrand.CanCast);

@@ -228,6 +228,18 @@ namespace Magitek.Models.Bard
         public int EndWanderersMinuetEarlyWithXMilliSecondsRemaining { get; set; }
 
 
+        [Setting]
+        [DefaultValue(15)]
+        public int WanderersMinuetTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int MagesBalladTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int ArmysPaeonTimeToKill { get; set; }
+
         #endregion
 
         #region Cooldowns
@@ -263,21 +275,6 @@ namespace Magitek.Models.Bard
         [Setting]
         [DefaultValue(true)]
         public bool UseBarrageOnlyWithBuff { get; set; }
-
-        [Setting]
-        [DefaultValue(true)]
-        public bool UseBattleVoice { get; set; }
-
-        [Setting]
-        [DefaultValue(true)]
-        public bool UseRadiantFinale { get; set; }
-
-        #endregion
-
-        #region Utilities
-
-        [Setting]
-        [DefaultValue(false)]
         public bool ForceTroubadour { get; set; }
 
         [Setting]
@@ -295,6 +292,26 @@ namespace Magitek.Models.Bard
         [Setting]
         [DefaultValue(true)]
         public bool FightLogicTroubadour { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseBattleVoice { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int BattleVoiceTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseRadiantFinale { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int RadiantFinaleTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int RagingStrikesTimeToKill { get; set; }
 
         #endregion
 

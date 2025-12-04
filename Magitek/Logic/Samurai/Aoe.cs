@@ -210,6 +210,9 @@ namespace Magitek.Logic.Samurai
             if (!Core.Me.HasAura(Auras.OgiReady))
                 return false;
 
+            if (ActionResourceManager.Samurai.Meditation > 2)
+                return false;
+
             var ogiReadyAura = (Core.Me as Character).Auras.FirstOrDefault(x => x.Id == Auras.OgiReady && x.CasterId == Core.Player.ObjectId);
             if (ogiReadyAura != null && ogiReadyAura.TimespanLeft.TotalMilliseconds <= 2700)
                 return await Spells.OgiNamikiri.Cast(Core.Me.CurrentTarget);

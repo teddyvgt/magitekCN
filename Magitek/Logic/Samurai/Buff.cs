@@ -53,6 +53,9 @@ namespace Magitek.Logic.Samurai
             if (!SamuraiSettings.Instance.UseMeikyoShisui)
                 return false;
 
+            if (Utilities.Routines.Samurai.CheckTTDIsEnemyDyingSoon(SamuraiSettings.Instance.MeikyoShisuiTimeToKill))
+                return false;
+
             if (Core.Me.HasAura(Auras.MeikyoShisui))
                 return false;
 
@@ -99,6 +102,9 @@ namespace Magitek.Logic.Samurai
         public static async Task<bool> Ikishoten()
         {
             if (!SamuraiSettings.Instance.UseIkishoten)
+                return false;
+
+            if (Utilities.Routines.Samurai.CheckTTDIsEnemyDyingSoon(SamuraiSettings.Instance.IkishotenTimeToKill))
                 return false;
 
             if (ActionResourceManager.Samurai.Kenki >= 50)

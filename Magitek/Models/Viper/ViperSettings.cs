@@ -88,6 +88,10 @@ namespace Magitek.Models.Viper
         [Setting]
         [DefaultValue(true)]
         public bool UseSerpentIre { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int SerpentIreTimeToKill { get; set; }
         #endregion
 
         #region Utility-Abilities

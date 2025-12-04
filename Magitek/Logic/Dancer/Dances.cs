@@ -9,6 +9,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Auras = Magitek.Utilities.Auras;
+using DancerRoutine = Magitek.Utilities.Routines.Dancer;
 
 namespace Magitek.Logic.Dancer
 {
@@ -100,6 +101,9 @@ namespace Magitek.Logic.Dancer
         public static async Task<bool> TechnicalStep()
         {
             if (!DancerSettings.Instance.UseTechnicalStep)
+                return false;
+
+            if (DancerRoutine.CheckTTDIsEnemyDyingSoon(DancerSettings.Instance.TechnicalStepTimeToKill))
                 return false;
 
             if (!Spells.TechnicalStep.IsKnown())

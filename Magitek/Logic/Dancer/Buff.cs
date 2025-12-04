@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Auras = Magitek.Utilities.Auras;
+using DancerRoutine = Magitek.Utilities.Routines.Dancer;
 
 namespace Magitek.Logic.Dancer
 {
@@ -26,6 +27,9 @@ namespace Magitek.Logic.Dancer
             if (!DancerSettings.Instance.UseDevilment)
                 return false;
 
+            if (DancerRoutine.CheckTTDIsEnemyDyingSoon(DancerSettings.Instance.DevilmentTimeToKill))
+                return false;
+
             if (Core.Me.HasAura(Auras.StandardStep) || Core.Me.HasAura(Auras.TechnicalStep))
                 return false;
 
@@ -38,6 +42,9 @@ namespace Magitek.Logic.Dancer
         public static async Task<bool> Flourish()
         {
             if (!DancerSettings.Instance.UseFlourish)
+                return false;
+
+            if (DancerRoutine.CheckTTDIsEnemyDyingSoon(DancerSettings.Instance.FlourishTimeToKill))
                 return false;
 
             if (!Core.Me.HasAura(Auras.StandardFinish))

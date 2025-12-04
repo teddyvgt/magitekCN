@@ -19,6 +19,30 @@ namespace Magitek.Models.Ninja
         [Setting]
         [DefaultValue(false)]
         public bool UseForkedRaiju { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseMug { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int MugTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseTrickAttack { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int TrickAttackTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseBunshin { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int BunshinTimeToKill { get; set; }
         
 
 

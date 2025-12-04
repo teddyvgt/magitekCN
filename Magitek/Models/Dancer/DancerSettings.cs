@@ -367,5 +367,17 @@ namespace Magitek.Models.Dancer
         [DefaultValue(10)]
         public int DontDanceIfCurrentTargetIsDyingWithinXSeconds { get; set; }
 
+        [Setting]
+        [DefaultValue(15)]
+        public int TechnicalStepTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int DevilmentTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int FlourishTimeToKill { get; set; }
+
     }
 }

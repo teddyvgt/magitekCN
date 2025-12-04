@@ -4,6 +4,7 @@ using ff14bot.Managers;
 using ff14bot.Objects;
 using Magitek.Extensions;
 using Magitek.Models.Bard;
+using Magitek.Utilities;
 using System.Linq;
 using BardSong = ff14bot.Managers.ActionResourceManager.Bard.BardSong;
 
@@ -163,6 +164,13 @@ namespace Magitek.Utilities.Routines
                 Logger.WriteInfo($@"[DamageIncrease] Calculated increased damage = {dmgIncrease} | Expected minimum Increased Damage = {1 + (double)neededDmgIncrease / 100}");
 
             return dmgIncrease >= (1 + (double)neededDmgIncrease / 100);
+        }
+
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (GameObjectExtensions.IsBoss(Core.Me.CurrentTarget)) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
         }
     }
 }

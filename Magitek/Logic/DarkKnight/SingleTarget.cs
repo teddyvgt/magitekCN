@@ -49,6 +49,12 @@ namespace Magitek.Logic.DarkKnight
             if (!DarkKnightSettings.Instance.UseBloodspiller)
                 return false;
 
+            if (DarkKnightSettings.Instance.BloodspillerResourceCheck)
+            {
+                if (ActionResourceManager.DarkKnight.BlackBlood < 50 && !Core.Me.HasAura(Auras.Delirium))
+                    return false;
+            }
+
             return await Spells.Bloodspiller.Cast(Core.Me.CurrentTarget);
 
         }
@@ -91,6 +97,17 @@ namespace Magitek.Logic.DarkKnight
         {
             if (!DarkKnightSettings.Instance.UseShadowbringer)
                 return false;
+
+            if (DarkKnightSettings.Instance.ShadowbringerDarksideCheck)
+            {
+                // Ensure we don't drop Darkside by using Shadowbringer too early if it were to consume it (though Shadowbringer doesn't consume Darkside, logic might imply maintaining it)
+                // RotationSolver logic: !DarkSideEndAfterGCD() -> implies we have enough Darkside time.
+                // Darkside is a buff, max 60s. 
+                // RotationSolver: DarkSideTime => DarkSideTimeRemainingRaw - DataCenter.DefaultGCDRemain;
+                // We will check if we have Darkside aura.
+                if (!Core.Me.HasAura(Auras.Darkside))
+                    return false;
+            }
 
             return await Spells.Shadowbringer.Cast(Core.Me.CurrentTarget);
         }

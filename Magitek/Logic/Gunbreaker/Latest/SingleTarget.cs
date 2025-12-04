@@ -535,6 +535,9 @@ namespace Magitek.Logic.Gunbreaker.Latest
             if (!Spells.SonicBreak.IsKnownAndReadyAndCastable())
                 return false;
 
+            if (GunbreakerSettings.Instance.SonicBreakReadyToBreakCheck && !Core.Me.HasAura(Auras.ReadyToBreak))
+                return false;
+
             if (GunbreakerRoutine.IsAurasForComboActive())
                 return false;
 

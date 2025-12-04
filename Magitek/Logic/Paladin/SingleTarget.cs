@@ -170,6 +170,15 @@ namespace Magitek.Logic.Paladin
             if (!PaladinRoutine.ToggleAndSpellCheck(PaladinSettings.Instance.UseRequiescat, Spells.Requiescat))
                 return false;
 
+            if (Combat.Enemies.Any(x => x.ValidAttackUnit() && x.CurrentHealth > 0 && (x.IsBoss() || x.CurrentHealthPercent > PaladinSettings.Instance.RequiescatTimeToKill)))
+            {
+                // Proceed
+            }
+            else
+            {
+                return false;
+            }
+
             //If many target, cast Requiescat outside FoF
             /*if (Combat.Enemies.Count(x => x.Distance(Core.Me) <= 5 + x.CombatReach) >= PaladinSettings.Instance.TotalEclipseEnemies)
                 return await Spells.Requiescat.Cast(Core.Me.CurrentTarget);

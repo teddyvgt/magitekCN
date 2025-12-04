@@ -1,4 +1,5 @@
 using ff14bot;
+using ff14bot.Managers;
 using Magitek.Extensions;
 using Magitek.Logic.Roles;
 using Magitek.Models.DarkKnight;
@@ -43,6 +44,9 @@ namespace Magitek.Logic.DarkKnight
         public static async Task<bool> BloodWeapon()
         {
             if (!DarkKnightSettings.Instance.BloodWeapon)
+                return false;
+
+            if (DarkKnightSettings.Instance.BloodWeaponBloodGaugeSafe && ActionResourceManager.DarkKnight.BlackBlood > 70)
                 return false;
 
             return await Spells.BloodWeapon.Cast(Core.Me);

@@ -113,6 +113,14 @@ namespace Magitek.Models.Gunbreaker
         [Setting]
         [DefaultValue(false)]
         public bool BurstLogicHoldNoMercy { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool SonicBreakReadyToBreakCheck { get; set; }
+
+        [Setting]
+        [DefaultValue(5)]
+        public int NoMercyTimeToKill { get; set; }
         #endregion
 
         #region Buff

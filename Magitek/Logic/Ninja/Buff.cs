@@ -6,6 +6,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using NinjaRoutine = Magitek.Utilities.Routines.Ninja;
+using Magitek.Models.Ninja;
 
 
 namespace Magitek.Logic.Ninja
@@ -36,6 +37,12 @@ namespace Magitek.Logic.Ninja
                 return false;
 
             if (!Spells.Bunshin.IsKnown())
+                return false;
+
+            if (!NinjaSettings.Instance.UseBunshin)
+                return false;
+
+            if (Utilities.Routines.Ninja.CheckTTDIsEnemyDyingSoon(NinjaSettings.Instance.BunshinTimeToKill))
                 return false;
 
             if (Spells.Mug.Cooldown == new TimeSpan(0, 0, 0))

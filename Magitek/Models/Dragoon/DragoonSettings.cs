@@ -60,8 +60,16 @@ namespace Magitek.Models.Dragoon
         public bool UseBattleLitany { get; set; }
 
         [Setting]
+        [DefaultValue(15)]
+        public int BattleLitanyTimeToKill { get; set; }
+
+        [Setting]
         [DefaultValue(true)]
         public bool UseLanceCharge { get; set; }
+
+        [Setting]
+        [DefaultValue(10)]
+        public int LanceChargeTimeToKill { get; set; }
 
         [Setting]
         [DefaultValue(DragonSightStrategy.ClosestDps)]

@@ -1,5 +1,6 @@
 using ff14bot;
 using ff14bot.Objects;
+using ff14bot.Managers;
 using Magitek.Extensions;
 using Magitek.Models.Warrior;
 using Magitek.Utilities;
@@ -81,6 +82,9 @@ namespace Magitek.Logic.Warrior
             if (!WarriorRoutine.CanContinueComboAfter(Spells.Maim))
                 return false;
 
+            if (WarriorSettings.Instance.StormsPathBeastGaugeSafe && ActionResourceManager.Warrior.BeastGauge > 80)
+                return false;
+
             return await Spells.StormsPath.Cast(Core.Me.CurrentTarget);
         }
 
@@ -135,7 +139,7 @@ namespace Magitek.Logic.Warrior
             if (!Spells.Upheaval.IsReady())
                 return false;
 
-            if (!Core.Me.HasAura(Auras.SurgingTempest))
+            if (WarriorSettings.Instance.UpheavalNeedsSurgingTempest && !Core.Me.HasAura(Auras.SurgingTempest))
                 return false;
 
             if (WarriorSettings.Instance.UseAoe && Combat.Enemies.Count(r => r.Distance(Core.Me) <= 5 + r.CombatReach) >= WarriorSettings.Instance.OrogenyMinimumEnemies)

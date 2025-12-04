@@ -151,22 +151,6 @@ namespace Magitek.Models.Machinist
 
         [Setting]
         [DefaultValue(true)]
-        public bool UseReassembleOnAA { get; set; }
-
-        [Setting]
-        [DefaultValue(true)]
-        public bool UseReassembleOnChainSaw { get; set; }
-
-        [Setting]
-        [DefaultValue(true)]
-        public bool UseBarrelStabilizer { get; set; }
-
-        #endregion
-
-        #region Utilty
-
-        [Setting]
-        [DefaultValue(true)]
         public bool FightLogicTactician { get; set; }
 
         [Setting]
@@ -180,6 +164,42 @@ namespace Magitek.Models.Machinist
         [Setting]
         [DefaultValue(true)]
         public bool ForceDismantle { get; internal set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseBarrelStabilizer { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int HyperchargeTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int WildfireTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int ReassembleTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int BarrelStabilizerTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int RookQueenTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(15)]
+        public int BioBlasterTimeToKill { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseReassembleOnAA { get; set; }
+
+        [Setting]
+        [DefaultValue(true)]
+        public bool UseReassembleOnChainSaw { get; set; }
 
         [Setting]
         [DefaultValue(70.0f)]

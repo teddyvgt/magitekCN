@@ -32,16 +32,25 @@ namespace Magitek.Logic.Bard
             {
                 if (songSpellsOrder[0].IsKnownAndReady()
                     && (!songSpellsOrder[1].IsKnown() || songSpellsOrder[1].IsReady(BardRoutine.SongMaxDuration)))
-                    return await songSpellsOrder[0].Cast(Core.Me.CurrentTarget);
+                {
+                    if (ShouldCastSong(songSpellsOrder[0]))
+                        return await songSpellsOrder[0].Cast(Core.Me.CurrentTarget);
+                }
 
                 if (songSpellsOrder[1].IsKnownAndReady()
                     && (!songSpellsOrder[2].IsKnown() || songSpellsOrder[2].IsReady(BardRoutine.SongMaxDuration))
                     && (!songSpellsOrder[0].IsKnown() || !songSpellsOrder[0].IsReady(BardRoutine.SongMaxDuration)))
-                    return await songSpellsOrder[1].Cast(Core.Me.CurrentTarget);
+                {
+                    if (ShouldCastSong(songSpellsOrder[1]))
+                        return await songSpellsOrder[1].Cast(Core.Me.CurrentTarget);
+                }
 
                 if (songSpellsOrder[2].IsKnownAndReady()
                     && (!songSpellsOrder[0].IsKnown() || songSpellsOrder[0].IsReady(BardRoutine.SongMaxDuration)))
-                    return await songSpellsOrder[2].Cast(Core.Me.CurrentTarget);
+                {
+                    if (ShouldCastSong(songSpellsOrder[2]))
+                        return await songSpellsOrder[2].Cast(Core.Me.CurrentTarget);
+                }
             }
             else
             {
@@ -71,6 +80,17 @@ namespace Magitek.Logic.Bard
             return false;
         }
 
+        private static bool ShouldCastSong(SpellData song)
+        {
+            if (song == Spells.TheWanderersMinuet)
+                return !BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.WanderersMinuetTimeToKill);
+            if (song == Spells.MagesBallad)
+                return !BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.MagesBalladTimeToKill);
+            if (song == Spells.ArmysPaeon)
+                return !BardRoutine.CheckTTDIsEnemyDyingSoon(BardSettings.Instance.ArmysPaeonTimeToKill);
+            return true;
+        }
+
         private static async Task<bool> EndCurrentSong(BardSong currentSong, SpellData nextSong, List<BardSong> songListOrder)
         {
             var armysPaeonCheck = BardSong.ArmysPaeon.Equals(currentSong) && BardSettings.Instance.EndArmysPaeonEarly
@@ -87,6 +107,9 @@ namespace Magitek.Logic.Bard
             {
                 //Force delay WM
                 if (Spells.TheWanderersMinuet.Equals(nextSong) && Spells.HeavyShot.Cooldown.TotalMilliseconds > Globals.AnimationLockMs + BaseSettings.Instance.UserLatencyOffset + 100)
+                    return false;
+
+                if (!ShouldCastSong(nextSong))
                     return false;
 
                 Logger.WriteInfo($@"[Cast {nextSong}] Time remaining for {ActionResourceManager.Bard.ActiveSong} : {ActionResourceManager.Bard.Timer.TotalMilliseconds}");

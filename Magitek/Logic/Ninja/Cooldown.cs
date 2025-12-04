@@ -7,6 +7,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using NinjaRoutine = Magitek.Utilities.Routines.Ninja;
+using Magitek.Models.Ninja;
 
 namespace Magitek.Logic.Ninja
 {
@@ -19,6 +20,12 @@ namespace Magitek.Logic.Ninja
                 return false;
 
             if (!Spells.Mug.IsKnown())
+                return false;
+
+            if (!NinjaSettings.Instance.UseMug)
+                return false;
+
+            if (Utilities.Routines.Ninja.CheckTTDIsEnemyDyingSoon(NinjaSettings.Instance.MugTimeToKill))
                 return false;
 
             // Don't use regular Mug in Occult Crescent content if Dokumori is enabled for gold farming
@@ -47,6 +54,12 @@ namespace Magitek.Logic.Ninja
                 return false;
 
             if (!Spells.TrickAttack.IsKnown())
+                return false;
+
+            if (!NinjaSettings.Instance.UseTrickAttack)
+                return false;
+
+            if (Utilities.Routines.Ninja.CheckTTDIsEnemyDyingSoon(NinjaSettings.Instance.TrickAttackTimeToKill))
                 return false;
 
             if (Spells.Mug.Cooldown == new TimeSpan(0, 0, 0))

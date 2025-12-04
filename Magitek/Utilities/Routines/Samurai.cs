@@ -8,6 +8,7 @@ using Magitek.Models.Samurai;
 using System.Collections.Generic;
 using System.Linq;
 using static ff14bot.Managers.ActionResourceManager.Samurai;
+using Magitek.Utilities;
 
 namespace Magitek.Utilities.Routines
 {
@@ -76,5 +77,11 @@ namespace Magitek.Utilities.Routines
             AoeEnemies8Yards = Combat.Enemies.Count(x => x.WithinSpellRange(8) && x.IsTargetable && x.IsValid && !x.HasAnyAura(Auras.Invincibility) && x.NotInvulnerable());
         }
 
+        public static bool CheckTTDIsEnemyDyingSoon(int seconds)
+        {
+            if (Core.Me.CurrentTarget == null) return false;
+            if (Core.Me.CurrentTarget.IsBoss()) return false;
+            return Combat.CurrentTargetCombatTimeLeft < seconds;
+        }
     }
 }

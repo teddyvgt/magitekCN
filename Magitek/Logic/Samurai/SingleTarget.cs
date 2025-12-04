@@ -265,6 +265,9 @@ namespace Magitek.Logic.Samurai
             if (!SamuraiSettings.Instance.UseHiganbana)
                 return false;
 
+            if (Utilities.Routines.Samurai.CheckTTDIsEnemyDyingSoon(SamuraiSettings.Instance.HiganbanaTimeToKill))
+                return false;
+
             if (SamuraiRoutine.SenCount != 1)
                 return false;
 
